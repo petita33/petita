@@ -25,6 +25,9 @@ export const metadata: Metadata = {
   title: "Atelier Petita — Luminaires & mobilier revisités",
   description:
     "Des pièces anciennes chinées puis restaurées à la main dans notre atelier français : luminaires et meubles à l'unité.",
+  // Validation de la boutique par Google : à laisser en place, son retrait
+  // ferait perdre la validation.
+  verification: { google: "KvPBBUwF9pJf6C8AjlevHYwDf18UAff2UHtCSS75Cxk" },
 };
 
 export default function RootLayout({

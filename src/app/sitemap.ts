@@ -4,9 +4,12 @@ import { lireAnnonces } from "@/lib/annonces-store";
 
 const URL_SITE = "https://atelier-petita.fr";
 
-// Les annonces peuvent changer sans nouveau déploiement : l'admin invalide ce
-// sitemap à chaque mutation, avec une échéance horaire de sécurité.
-export const revalidate = 3600;
+// Rendu à chaque requête, et surtout pas prérendu : Vercel sert un sitemap
+// prérendu comme un fichier statique, que ni `revalidate` ni `revalidatePath`
+// ne rafraîchissent. Il restait figé au dernier déploiement et annonçait à
+// Google des annonces supprimées (404) ou renommées (308). Le catalogue vient
+// du cache invalidé par l'admin : cela ne coûte pas une lecture de R2 par visite.
+export const dynamic = "force-dynamic";
 
 function url(chemin: string) {
   return new URL(chemin, URL_SITE).toString();

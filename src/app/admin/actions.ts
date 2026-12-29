@@ -294,7 +294,6 @@ function rafraichir(annonce: Annonce | null, precedente?: Annonce) {
   updateTag(TAG_ANNONCES);
   revalidatePath("/admin");
   revalidatePath("/");
-  revalidatePath("/sitemap.xml");
 
   for (const cible of [annonce, precedente]) {
     if (!cible) continue;
